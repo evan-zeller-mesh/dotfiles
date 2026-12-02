@@ -9,8 +9,8 @@
     "npm:pi-ask-user",
     "npm:@czottmann/pi-automode"
   ],
-  "defaultProvider": "router",
-  "defaultModel": "auto",
+  "defaultProvider": "llama-server",
+  "defaultModel": "Qwen_Qwen3.6-35B-A3B-Q4_K_M.gguf",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline-command-llama.sh"

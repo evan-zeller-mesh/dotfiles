@@ -6,6 +6,8 @@ idempotent.
 ## Bootstrapping a new machine
 
 ```bash
+nvm install 22 && nvm use 22
+npm install -g @earendil-works/pi-coding-agent
 git clone <this repo> ~/personal/dotfiles
 cd ~/personal/dotfiles && ./install.sh
 pi          # installs every package in settings.json on first run
@@ -22,6 +24,30 @@ Then, per the installer's closing notes:
 2. `pi` → `/login` for each provider: `anthropic`, `openai-codex`. Local
    `llama-server` needs no credential.
 3. Authorize the Linear MCP server (OAuth, on first use).
+4. Put the druk llama-server key in `~/.zshrc.local` (untracked, sourced by
+   `.zshrc`). Neovim's CodeCompanion adapter reads it:
+
+   ```bash
+   umask 077; echo 'export DRUK_API_KEY=<key>' >> ~/.zshrc.local
+   ```
+
+5. Open `nvim`. lazy.nvim installs `pi.nvim`, `snacks.nvim` and
+   `codecompanion.nvim` at the versions in `nvim/lazy-lock.json`.
+
+### Verify parity
+
+```bash
+pi list                         # packages match settings.json
+ls -l ~/.pi/agent               # every row in Layout is a symlink into this repo
+```
+
+In Neovim: `<leader>pi` asks pi, `<leader>cc` opens CodeCompanion chat on druk.
+
+### Repo-local `.pi/` dirs
+
+A `.pi/` dir in a project (for example a per-repo `guardrails.json` that
+allows a machine-specific nvm path) is per-machine state. It is not synced.
+Re-create it on the new machine if that project needs it.
 
 ## Layout
 
