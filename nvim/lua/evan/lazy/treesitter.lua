@@ -13,7 +13,8 @@ return {
                 "typescript",
                 "tsx",
                 "javascript",
-                "json"
+                "json",
+                "python"
             })
     end
 }

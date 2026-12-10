@@ -17,7 +17,9 @@ return {
                 "docker_language_server",
                 "docker_compose_language_service",
                 "vtsls",
-                "eslint"
+                "eslint",
+                "basedpyright",
+                "ruff"
             },
             -- jdtls is managed by nvim-jdtls (start_or_attach with custom cmd for lombok).
             -- Excluding it here prevents mason-lspconfig's automatic_enable from starting
@@ -41,6 +43,9 @@ return {
                 local client = vim.lsp.get_client_by_id(args.data.client_id)
                 -- TS/JS formatting is handled by prettier via conform.nvim
                 if client and (client.name == "vtsls" or client.name == "ts_ls" or client.name == "eslint") then
+                    return
+                end
+                if not client or not client:supports_method("textDocument/formatting") then
                     return
                 end
                 vim.api.nvim_create_autocmd("BufWritePre", {
