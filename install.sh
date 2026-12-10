@@ -44,7 +44,7 @@ echo "Pi"
 link "$DOTFILES/pi/settings.json"          "$HOME/.pi/agent/settings.json"
 link "$DOTFILES/pi/CLAUDE.md"              "$HOME/.pi/agent/CLAUDE.md"
 link "$DOTFILES/pi/APPEND_SYSTEM.md"       "$HOME/.pi/agent/APPEND_SYSTEM.md"
-link "$DOTFILES/pi/model-router.json"      "$HOME/.pi/agent/model-router.json"
+link "$DOTFILES/pi/models.json"            "$HOME/.pi/agent/models.json"
 link "$DOTFILES/pi/prompts/handoff.md"     "$HOME/.pi/agent/prompts/handoff.md"
 link "$DOTFILES/pi/extensions/tmux-status.ts" "$HOME/.pi/agent/extensions/tmux-status.ts"
 link "$DOTFILES/pi/extensions/guardrails.json" "$HOME/.pi/agent/extensions/guardrails.json"
@@ -58,6 +58,16 @@ fi
 
 echo "MCP"
 link "$DOTFILES/mcp/mcp.json" "$HOME/.config/mcp/mcp.json"
+
+# AGENTS.md (for pi)
+link "$DOTFILES/AGENTS.md" "$HOME/.agents/AGENTS.md"
+
+# Skills
+mkdir -p "$HOME/.agents/skills"
+for skill in "$DOTFILES/claude/skills"/*/; do
+  name="$(basename "$skill")"
+  link "$skill" "$HOME/.agents/skills/$name"
+done
 
 echo "bin"
 for script in "$DOTFILES"/bin/*; do

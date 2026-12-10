@@ -1,0 +1,19 @@
+{
+  "providers": {
+    "llama-server": {
+      "baseUrl": "https://llama.taild95914.ts.net/v1",
+      "api": "openai-completions",
+      "apiKey": "$LLAMA_SERVER_API_KEY",
+      "compat": {
+        "supportsDeveloperRole": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "Qwen4-35B-A3B-UD-Q4_K_M",
+          "contextWindow": 81920
+        }
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@ setopt HIST_FIND_NO_DUPS    # skip earlier duplicates when searching (fzf, ↑)
 setopt HIST_SAVE_NO_DUPS    # don't write duplicate entries to the file
 setopt HIST_FCNTL_LOCK      # safe concurrent writes from multiple shells
 
-# Aliases
+# Aliases 
 [[ -f ~/.zsh_aliases ]] && source ~/.zsh_aliases
 
 # Keybindings (fixes home/end in JetBrains terminals and some others)
@@ -106,3 +106,4 @@ export PATH="$PATH:$N_PREFIX/bin"
 # sdkman
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
+

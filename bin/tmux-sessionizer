@@ -38,7 +38,7 @@ else
       for root in "${roots[@]}"; do
         [[ -d "$root" ]] || continue
         printf '%s\n' "$root"
-        find "$root" -mindepth 1 -maxdepth 2 -name '.git' -exec dirname {} \; 2>/dev/null
+        find "$root" -mindepth 1 -maxdepth 2 -exec dirname {} \; 2>/dev/null
       done
     } | sort -u | fzf
   )
